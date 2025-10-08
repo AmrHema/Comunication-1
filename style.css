@@ -1,0 +1,135 @@
+/*==================================
+  1. التنسيق العام والأساسي
+==================================*/
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f8ff; 
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+.module-header {
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+    /* حجم خط أكبر قليلاً بشكل افتراضي */
+    font-size: 1.8em; 
+}
+.instruction {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* تنسيق قسم الحوار (جعله مركزيًا ومحدود العرض) */
+.dialogue-section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; 
+    max-width: 800px; /* العرض الأقصى على الشاشات الكبيرة */
+    margin-left: auto;
+    margin-right: auto;
+}
+.section-title {
+    color: #e74c3c; 
+    border-bottom: 3px solid #e74c3c;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-size: 1.5em; 
+    text-align: right;
+}
+
+/*==================================
+  2. تنسيق الصور (Responsive Images)
+==================================*/
+.section-image {
+    width: 100%; /* تملأ عرض الحاوية */
+    height: auto; 
+    max-height: 350px; 
+    object-fit: cover; 
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/*==================================
+  3. تنسيق مربعات الحوار (الـ Flexbox)
+==================================*/
+.dialogue-box {
+    /* أساس التصميم: جملتين جنباً إلى جنب */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    cursor: pointer; 
+    transition: transform 0.2s, background-color 0.2s;
+    border-radius: 5px;
+    padding: 10px;
+}
+.dialogue-box:hover {
+    transform: translateY(-2px);
+    background-color: #f7f7f7;
+}
+
+/* تنسيق المتحدثين (A و B) */
+.speaker-a, .speaker-b {
+    flex-basis: 48%; /* يأخذ كل عنصر تقريباً نصف المساحة */
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.2em; /* حجم الخط الافتراضي */
+}
+.speaker-a {
+    background-color: #d6eaff; 
+    border-left: 5px solid #3498db;
+    text-align: left; 
+}
+.speaker-b {
+    background-color: #ffead6; 
+    border-right: 5px solid #e67e22;
+    text-align: right;
+}
+
+/*==================================
+  4. Media Queries (لشاشات الهاتف)
+==================================*/
+@media (max-width: 650px) {
+    
+    /* جعل العناوين أصغر على الهاتف */
+    .module-header {
+        font-size: 1.5em;
+    }
+    .section-title {
+        font-size: 1.3em;
+    }
+
+    /* تغيير تصميم مربع الحوار ليكون عمودياً على الهواتف */
+    .dialogue-box {
+        flex-direction: column; /* تحويل الترتيب إلى عمود */
+        align-items: stretch; /* جعل العناصر تملأ العرض */
+        padding: 0;
+    }
+
+    /* جعل المتحدثين يملؤون العرض بالكامل */
+    .speaker-a, .speaker-b {
+        flex-basis: 100%;
+        margin-bottom: 8px; /* إضافة مسافة بين الجملتين */
+        font-size: 1.1em; /* تقليل حجم الخط قليلاً */
+        text-align: center; /* توسيط النص لتحسين القراءة على الهاتف */
+    }
+
+    /* إزالة الحدود الجانبية لجعلها تبدو ككتل */
+    .speaker-a {
+        border-left: none;
+    }
+    .speaker-b {
+        border-right: none;
+    }
+}
